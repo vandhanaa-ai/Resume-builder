@@ -1,0 +1,519 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Resume Builder</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f4f6f8;
+            margin: 0;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: auto;
+            background: white;
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        }
+
+        h1 {
+            text-align: center;
+            color: #007bff;
+            margin-bottom: 25px;
+        }
+
+        h2 {
+            color: #343a40;
+            margin-top: 25px;
+            padding-bottom: 5px;
+            border-bottom: 1px solid #dee2e6;
+        }
+
+        input[type="text"], input[type="email"], input[type="tel"], input[type="date"], textarea, select {
+            width: calc(100% - 20px);
+            padding: 10px;
+            margin: 8px 0;
+            border: 1px solid #ced4da;
+            border-radius: 4px;
+            box-sizing: border-box;
+        }
+
+        button[type="submit"] {
+            width: 100%;
+            padding: 12px;
+            background-color: #007bff;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 1.1em;
+            margin-top: 20px;
+        }
+            .dynamic-section {
+            border: 1px solid #e9ecef;
+            padding: 15px;
+            margin-bottom: 15px;
+            border-radius: 4px;
+            background-color: #f8f9fa;
+        }
+        
+        .section-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 10px;
+        }
+
+        .remove-button {
+            background-color: #dc3545;
+            color: white;
+            border: none;
+            padding: 5px 10px;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+        #resume-output {
+            margin-top: 40px;
+            padding: 20px;
+            border: 1px solid #adb5bd;
+            background: white;
+        }
+        
+        .resume-header {
+            text-align: left;
+            padding-bottom: 5px;
+            margin-bottom: 10px;
+        }
+
+        .resume-header .name {
+            font-size: 2.5em;
+            font-weight: 700;
+            color: #212529;
+            margin: 0;
+            line-height: 1.1;
+        }
+        
+        .resume-header .title {
+            font-size: 1.1em;
+            color: #6c757d;
+            margin: 0;
+            font-weight: 600;
+        }
+
+        .resume-contact {
+            font-size: 0.9em;
+            color: #495057;
+            margin-top: 5px;
+        }
+        
+        .resume-contact i {
+            color: #6c757d;
+            margin-right: 5px;
+        }
+        .section-title {
+            font-size: 1.2em;
+            font-weight: 700;
+            color: #212529;
+            text-transform: uppercase;
+            padding: 5px 0;
+            border-bottom: 3px solid #6c757d;
+            margin-top: 20px;
+            margin-bottom: 10px;
+        }
+        .experience-entry, .education-entry {
+            margin-bottom: 15px;
+        }
+
+        .role-title {
+            font-size: 1.1em;
+            font-weight: 600;
+            color: #212529;
+            margin: 0;
+        }
+        
+        .org-name {
+            font-size: 1em;
+            font-style: italic;
+            color: #495057;
+            margin: 2px 0;
+        }
+        
+        .dates-location {
+            font-size: 0.85em;
+            color: #6c757d;
+            margin: 2px 0 5px 0;
+        }
+
+        .description-list {
+            padding-left: 20px;
+            margin: 5px 0;
+            list-style: disc;
+        }
+
+        .description-list li {
+            font-size: 0.95em;
+            line-height: 1.4;
+            margin-bottom: 5px;
+        }
+        .grid-section {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 10px;
+        }
+        .skill-tag {
+            background-color: #e9ecef;
+            color: #495057;
+            padding: 5px 10px;
+            border-radius: 3px;
+            font-size: 0.9em;
+        }
+        .achievement-item {
+            margin-left: 20px; 
+            list-style: disc;
+            margin-bottom: 10px;
+        }
+
+        .achievement-text {
+            display: block; 
+        }
+
+        .achievement-text strong {
+            display: inline;
+            margin-bottom: 3px;
+            font-weight: 600;
+        }
+        
+        .achievement-description {
+            display: block;
+            margin-top: 2px;
+            font-size: 0.95em;
+            color: #495057;
+        }
+        
+        .info-box {
+            border: 1px solid #ced4da;
+            padding: 10px;
+            border-radius: 4px;
+            flex-basis: calc(33.333% - 10px);
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+        }
+        
+        .info-box strong {
+            display: block;
+            margin-bottom: 5px;
+        }
+
+        .hidden {
+            display: none;
+        }
+        .language-entry {
+            flex-basis: calc(50% - 10px);
+            padding: 5px;
+            border-bottom: 1px dotted #ccc;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Resume Builder</h1>
+        <form id="resume-form">
+            <h2>Personal Summary </h2>
+            <input type="text" id="name" placeholder="Full Name" required>
+            <input type="email" id="email" placeholder="Email Address" required>
+            <input type="tel" id="phone" placeholder="Phone Number">
+            <input type="text" id="location" placeholder="City">
+            <textarea id="summary" placeholder="Professional Summary/Objective (1-3 sentences)" rows="3" required></textarea>
+
+            <h2>Core Skills (List comma-separated)</h2>
+            <input type="text" id="core-skills" placeholder="e.g., Teamwork, Problem-Solving">
+            
+            <h2>Software Knowledge (List comma-separated)</h2>
+            <input type="text" id="software-skills" placeholder="e.g., Python, SQL">
+
+            <h2 id="experience-header">Internships (Optional)</h2>
+            <div id="experience-fields">
+                <div class="dynamic-section" data-type="experience">
+                    <button type="button" class="remove-button" onclick="removeDynamicSection(this)">-</button>
+                    <input type="text" name="role" placeholder="Role Title" required>
+                    <input type="text" name="company" placeholder="Company/Institute Name" required>
+                    <div style="display:flex; gap:10px;">
+                        <input type="date" name="start-date" style="width:50%;" required>
+                        <input type="date" name="end-date" style="width:50%;">
+                    </div>
+                    <input type="text" name="exp-location" placeholder="Location">
+                    <textarea name="duties" placeholder="Key Duties/Achievements" rows="4" required></textarea>
+                </div>
+            </div>
+            <button type="button" class="add-button" onclick="addDynamicSection('experience')">+ Add Internship / Relevant Project</button>
+            
+            <h2>Education</h2>
+            <div id="education-fields">
+                 <div class="dynamic-section" data-type="education">
+                    <button type="button" class="remove-button" onclick="removeDynamicSection(this)">-</button>
+                    <input type="text" name="degree" placeholder="Degree" required>
+                    <input type="text" name="institution" placeholder="Institution Name" required>
+                    <div style="display:flex; gap:10px;">
+                        <input type="date" name="edu-start-date" style="width:50%;" required>
+                        <input type="date" name="edu-end-date" style="width:50%;">
+                    </div>
+                    <input type="text" name="edu-location" placeholder="Location">
+                </div>
+            </div>
+            <button type="button" class="add-button" onclick="addDynamicSection('education')">+ Add Another</button>
+
+            <h2>Key Projects / Achievements </h2>
+            <div id="achievement-fields">
+                <div class="dynamic-section" data-type="achievement">
+                    <button type="button" class="remove-button" onclick="removeDynamicSection(this)">-</button>
+                    <input type="text" name="ach-title" placeholder="Project or Achievement Title" required>
+                    <textarea name="ach-description" placeholder="Brief Description/Impact" rows="2" required></textarea>
+                </div>
+            </div>
+            <button type="button" class="add-button" onclick="addDynamicSection('achievement')">+ Add Another</button>
+
+            <h2>Interests</h2>
+            <div id="interest-fields">
+                <div class="dynamic-section" data-type="interest">
+                    <button type="button" class="remove-button" onclick="removeDynamicSection(this)">-</button>
+                    <input type="text" name="int-title" placeholder="Interest" required>
+                </div>
+            </div>
+            <button type="button" class="add-button" onclick="addDynamicSection('interest')">+ Add Another Interest/Hobby</button>
+            
+            <h2>Languages Spoken</h2>
+            <div id="language-fields">
+                <div class="dynamic-section" data-type="language">
+                    <button type="button" class="remove-button" onclick="removeDynamicSection(this)">-</button>
+                    <input type="text" name="lang-name" placeholder="Language" required>
+                    <input type="text" name="lang-proficiency" placeholder="Proficiency (e.g., Native, Fluent, Basic)" required>
+                </div>
+            </div>
+            <button type="button" class="add-button" onclick="addDynamicSection('language')">+ Add Another Language</button>
+            
+            <button type="submit">Generate Professional Resume</button>
+        </form>
+
+        <div id="resume-output" class="hidden">
+            <div id="resume"></div>
+        </div>
+    </div>
+    <script>
+        function formatDate(dateString) {
+            if (!dateString) return 'Present';
+            const date = new Date(dateString);
+            return date.toLocaleDateString('en-US', { month: 'short', year: 'numeric' });
+        }
+        function addDynamicSection(type) {
+            const container = document.getElementById(type + '-fields');
+            const newSection = document.createElement('div');
+            newSection.classList.add('dynamic-section');
+            newSection.setAttribute('data-type', type);
+
+            let content = `<button type="button" class="remove-button" onclick="removeDynamicSection(this)">-</button>`;
+
+            if (type === 'experience') {
+                content += `
+                    <input type="text" name="role" placeholder="Role Title (e.g., Summer Intern)" required>
+                    <input type="text" name="company" placeholder="Company/Project Name" required>
+                    <div style="display:flex; gap:10px;">
+                        <input type="date" name="start-date" style="width:50%;" required>
+                        <input type="date" name="end-date" style="width:50%;">
+                    </div>
+                    <input type="text" name="exp-location" placeholder="Location">
+                    <textarea name="duties" placeholder="Key Duties/Achievements (Separate each bullet point with a newline)" rows="4" required></textarea>
+                `;
+            } else if (type === 'education') {
+                content += `
+                    <input type="text" name="degree" placeholder="Degree/Certification (e.g., B.Tech in CSE)" required>
+                    <input type="text" name="institution" placeholder="Institution Name" required>
+                    <div style="display:flex; gap:10px;">
+                        <input type="date" name="edu-start-date" style="width:50%;" required>
+                        <input type="date" name="edu-end-date" style="width:50%;">
+                    </div>
+                    <input type="text" name="edu-location" placeholder="Location">
+                `;
+            } else if (type === 'achievement') {
+                 content += `
+                    <input type="text" name="ach-title" placeholder="Project or Achievement Title" required>
+                    <textarea name="ach-description" placeholder="Brief Description/Impact" rows="2" required></textarea>
+                `;
+            } else if (type === 'interest') {
+                 content += `
+                    <input type="text" name="int-title" placeholder="Interest Title (e.g., Volunteer Work)" required>
+                `;
+            } else if (type === 'language') {
+                 content += `
+                    <input type="text" name="lang-name" placeholder="Language (e.g., Hindi)" required>
+                    <input type="text" name="lang-proficiency" placeholder="Proficiency (e.g., Native, Fluent, Basic)" required>
+                `;
+            }
+
+            newSection.innerHTML = content;
+            container.appendChild(newSection);
+        }
+        function removeDynamicSection(button) {
+            const section = button.closest('.dynamic-section');
+            section.remove();
+        }
+        document.getElementById('resume-form').addEventListener('submit', function(event) {
+            event.preventDefault();       
+            const name = document.getElementById('name').value;
+            const email = document.getElementById('email').value;
+            const phone = document.getElementById('phone').value;
+            const location = document.getElementById('location').value;
+            const summary = document.getElementById('summary').value;
+            const coreSkills = document.getElementById('core-skills').value.split(',').map(s => s.trim()).filter(s => s);
+            const softwareSkills = document.getElementById('software-skills').value.split(',').map(s => s.trim()).filter(s => s);
+            
+            const experiences = Array.from(document.querySelectorAll('#experience-fields .dynamic-section')).map(section => {
+                try {
+                    return {
+                        role: section.querySelector('[name="role"]').value,
+                        company: section.querySelector('[name="company"]').value,
+                        startDate: section.querySelector('[name="start-date"]').value,
+                        endDate: section.querySelector('[name="end-date"]').value,
+                        location: section.querySelector('[name="exp-location"]').value,
+                        duties: section.querySelector('[name="duties"]').value.split('\n').filter(d => d.trim()),
+                    };
+                } catch (e) {
+                    return null;
+                }
+            }).filter(item => item !== null && item.role && item.role.trim());
+
+            const educations = Array.from(document.querySelectorAll('#education-fields .dynamic-section')).map(section => ({
+                degree: section.querySelector('[name="degree"]').value,
+                institution: section.querySelector('[name="institution"]').value,
+                startDate: section.querySelector('[name="edu-start-date"]').value,
+                endDate: section.querySelector('[name="edu-end-date"]').value,
+                location: section.querySelector('[name="edu-location"]').value,
+            }));
+            const achievements = Array.from(document.querySelectorAll('#achievement-fields .dynamic-section')).map(section => ({
+                title: section.querySelector('[name="ach-title"]').value,
+                description: section.querySelector('[name="ach-description"]').value,
+            })).filter(a => a.title.trim());
+
+            const interests = Array.from(document.querySelectorAll('#interest-fields .dynamic-section')).map(section => ({
+                title: section.querySelector('[name="int-title"]').value,
+            })).filter(i => i.title.trim());
+            
+            const languages = Array.from(document.querySelectorAll('#language-fields .dynamic-section')).map(section => ({
+                name: section.querySelector('[name="lang-name"]').value,
+                proficiency: section.querySelector('[name="lang-proficiency"]').value,
+            })).filter(l => l.name.trim());
+
+
+            let resumeHTML = `
+                <div class="resume-header">
+                    <p class="name">${name}</p>
+                    <p class="resume-contact">
+                        ${email ? `<i class="fas fa-envelope"></i> ${email} ` : ''}
+                        ${phone ? `<i class="fas fa-phone"></i> ${phone} ` : ''}
+                        ${location ? `<i class="fas fa-map-marker-alt"></i> ${location}` : ''}
+                    </p>
+                </div>
+                
+                <p>${summary}</p>
+            `;
+                if (coreSkills.length > 0 || softwareSkills.length > 0) {
+                resumeHTML += `<div class="section-title">Skills & Knowledge</div>`;
+                
+                if (coreSkills.length > 0) {
+                     resumeHTML += `
+                        <p style="font-weight:600; margin-bottom:5px;">Core Skills:</p>
+                        <div class="grid-section" style="margin-bottom:15px;">
+                            ${coreSkills.map(skill => `<span class="skill-tag">${skill}</span>`).join('')}
+                        </div>
+                    `;
+                }
+
+                if (softwareSkills.length > 0) {
+                    resumeHTML += `
+                        <p style="font-weight:600; margin-bottom:5px;">Software Knowledge:</p>
+                        <div class="grid-section">
+                            ${softwareSkills.map(skill => `<span class="skill-tag">${skill}</span>`).join('')}
+                        </div>
+                    `;
+                }
+            }
+            if (experiences.length > 0) {
+                resumeHTML += `<div class="section-title">Internships / Relevant Experience</div>`;
+                experiences.forEach(exp => {
+                    const dutiesList = exp.duties.map(duty => `<li>${duty}</li>`).join('');
+                    resumeHTML += `
+                        <div class="experience-entry">
+                            <p class="role-title">${exp.role}</p>
+                            <p class="org-name">${exp.company}</p>
+                            <p class="dates-location">${formatDate(exp.startDate)} - ${formatDate(exp.endDate)} | ${exp.location}</p>
+                            ${exp.duties.length > 0 ? `<ul class="description-list">${dutiesList}</ul>` : ''}
+                        </div>
+                    `;
+                });
+            }
+
+            if (educations.length > 0) {
+                resumeHTML += `<div class="section-title">Education</div>`;
+                educations.forEach(edu => {
+                    resumeHTML += `
+                        <div class="education-entry">
+                            <p class="role-title">${edu.degree}</p>
+                            <p class="org-name">${edu.institution}</p>
+                            <p class="dates-location">${formatDate(edu.startDate)} - ${formatDate(edu.endDate)} | ${edu.location}</p>
+                        </div>
+                    `;
+                });
+            }
+
+            if (achievements.length > 0) {
+                resumeHTML += `
+                    <div class="section-title">Key Projects / Achievements</div>
+                    <ul style="list-style: none; padding: 0;">
+                        ${achievements.map(ach => `
+                            <li class="achievement-item">
+                                <span class="achievement-text">
+                                    <strong>${ach.title}.</strong>
+                                    <span class="achievement-description">${ach.description}</span>
+                                </span>
+                            </li>
+                        `).join('')}
+                    </ul>
+                `;
+            }
+            
+            if (interests.length > 0) {
+                resumeHTML += `
+                    <div class="section-title">Interests</div>
+                    <div class="grid-section">
+                        ${interests.map(interest => `
+                            <div class="info-box">
+                                <strong>${interest.title}</strong>
+                            </div>
+                        `).join('')}
+                    </div>
+                `;
+            }
+            if (languages.length > 0) {
+                 resumeHTML += `
+                    <div class="section-title">Languages</div>
+                    <div class="grid-section">
+                        ${languages.map(lang => `
+                            <div class="language-entry">
+                                <strong>${lang.name}:</strong> ${lang.proficiency}
+                            </div>
+                        `).join('')}
+                    </div>
+                `;
+            }
+            document.getElementById('resume').innerHTML = resumeHTML;
+            document.getElementById('resume-output').classList.remove('hidden');
+            document.getElementById('resume-output').scrollIntoView({ behavior: 'smooth' });
+        });
+    </script>
+</body>
+</html>
